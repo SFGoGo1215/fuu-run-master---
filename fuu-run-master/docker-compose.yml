@@ -1,0 +1,79 @@
+version: '3'
+
+services:
+  # MySQL数据库服务
+  mysql:
+    image: mysql:5.7
+    container_name: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: fuudb
+      MYSQL_USER: zcr
+      MYSQL_PASSWORD: 123456
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 如果有初始化SQL文件，可以挂载到这个目录
+      # - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - fuu-network
+
+  # Redis缓存服务
+  redis:
+    image: redis:6.2-alpine
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - fuu-network
+
+  # 后端Spring Boot服务
+  backend:
+    build:
+      context: ./fuu-run
+      dockerfile: Dockerfile
+    container_name: backend
+    restart: always
+    depends_on:
+      - mysql
+      - redis
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/fuudb?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true
+      SPRING_DATASOURCE_USERNAME: zcr
+      SPRING_DATASOURCE_PASSWORD: 123456
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+    networks:
+      - fuu-network
+
+  # 前端React服务
+  frontend:
+    build:
+      context: ./fuu-run-web-react
+      dockerfile: Dockerfile
+    container_name: frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - fuu-network
+
+# 数据卷
+volumes:
+  mysql-data:
+  redis-data:
+
+# 网络
+networks:
+  fuu-network:
+    driver: bridge

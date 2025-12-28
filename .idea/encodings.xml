@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/fuu-admin/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/fuu-admin/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/fuu-common/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/fuu-common/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/fuu-framework/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/fuu-framework/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/fuu-order/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/fuu-order/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/fuu-oss/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/fuu-oss/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/fuu-system/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/fuu-system/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fuu-run-master/fuu-run/src/main/resources" charset="UTF-8" />
+  </component>
+</project>
